@@ -40,4 +40,13 @@ sealed class ValidationError {
      * Error indicating that a value has an invalid format.
      */
     data object InvalidFormat : ValidationError()
+    
+    /**
+     * Error indicating that a required character type is missing.
+     * 
+     * @param characterType The type of character that is missing
+     */
+    data class MissingCharacter(
+        val characterType: CharacterType
+    ) : ValidationError()
 }
