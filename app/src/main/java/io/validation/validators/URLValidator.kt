@@ -65,18 +65,11 @@ import io.validation.core.Validator
  * validator.validate("https://example.com")         // Returns Valid
  * validator.validate("https://verylongurl...")      // May return Invalid(TooLong) if exceeds 100
  * 
- * // Error handling
+ * // Error handling (The modern way)
  * val result = validator.validate("invalid-url")
- * when (result) {
- *     is ValidationResult.Valid -> println("URL is valid")
- *     is ValidationResult.Invalid -> {
- *         when (result.error) {
- *             is ValidationError.Required -> println("URL is required")
- *             is ValidationError.TooLong -> println("URL is too long")
- *             is ValidationError.InvalidFormat -> println("URL format is invalid")
- *             else -> println("Unknown error")
- *         }
- *     }
+ * val errorMessage = result.getMessage("URL")
+ * if (errorMessage != null) {
+ *     println(errorMessage) // Output: "URL format is invalid"
  * }
  * ```
  * 

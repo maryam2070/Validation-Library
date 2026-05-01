@@ -48,19 +48,11 @@ import io.validation.core.Validator
  * validator.validate("950123")         // Returns Invalid(TooShort(14))
  * validator.validate("")                // Returns Invalid(Required)
  * 
- * // Error handling
+ * // Error handling (The modern way)
  * val result = validator.validate("950123")
- * when (result) {
- *     is ValidationResult.Valid -> println("National ID is valid")
- *     is ValidationResult.Invalid -> {
- *         when (result.error) {
- *             is ValidationError.Required -> println("National ID is required")
- *             is ValidationError.TooShort -> println("National ID is too short")
- *             is ValidationError.TooLong -> println("National ID is too long")
- *             is ValidationError.InvalidFormat -> println("National ID format is invalid")
- *             else -> println("Unknown error")
- *         }
- *     }
+ * val errorMessage = result.getMessage("National ID")
+ * if (errorMessage != null) {
+ *     println(errorMessage) // Output: "National ID is too short (min 14 characters)"
  * }
  * ```
  * 
