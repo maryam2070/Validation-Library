@@ -48,18 +48,11 @@ import io.validation.core.Validator
  * validator.validate("user@example.com")         // Returns Valid
  * validator.validate("verylongemail@example.com") // May return Invalid(TooLong) if exceeds 100
  * 
- * // Error handling
+ * // Error handling (The modern way)
  * val result = validator.validate("invalid-email")
- * when (result) {
- *     is ValidationResult.Valid -> println("Email is valid")
- *     is ValidationResult.Invalid -> {
- *         when (result.error) {
- *             is ValidationError.Required -> println("Email is required")
- *             is ValidationError.TooLong -> println("Email is too long")
- *             is ValidationError.InvalidFormat -> println("Email format is invalid")
- *             else -> println("Unknown error")
- *         }
- *     }
+ * val errorMessage = result.getMessage("Email")
+ * if (errorMessage != null) {
+ *     println(errorMessage) // Output: "Email format is invalid"
  * }
  * ```
  * 

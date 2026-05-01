@@ -58,21 +58,11 @@ import io.validation.wrappers.CompositeValidator
  * )
  * validator.validate("StrongPass123")  // Returns Valid
  * 
- * // Error handling
+ * // Error handling (The modern way)
  * val result = validator.validate("weak")
- * when (result) {
- *     is ValidationResult.Valid -> println("Password is valid")
- *     is ValidationResult.Invalid -> {
- *         when (result.error) {
- *             is ValidationError.Required -> println("Password is required")
- *             is ValidationError.TooShort -> println("Password is too short")
- *             is ValidationError.TooLong -> println("Password is too long")
- *             is ValidationError.MissingCharacter -> {
- *                 println("Missing: ${result.error.characterType}")
- *             }
- *             else -> println("Validation failed")
- *         }
- *     }
+ * val errorMessage = result.getMessage("Password")
+ * if (errorMessage != null) {
+ *     println(errorMessage) // Output: "Password is too short (min 8 characters)"
  * }
  * ```
  * 

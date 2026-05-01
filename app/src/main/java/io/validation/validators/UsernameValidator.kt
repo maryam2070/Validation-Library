@@ -75,19 +75,11 @@ import io.validation.core.Validator
  * val validator = UsernameValidator(mustStartWithLetter = false)
  * validator.validate("123user")       // Returns Valid
  * 
- * // Error handling
+ * // Error handling (The modern way)
  * val result = validator.validate("ab")
- * when (result) {
- *     is ValidationResult.Valid -> println("Username is valid")
- *     is ValidationResult.Invalid -> {
- *         when (result.error) {
- *             is ValidationError.Required -> println("Username is required")
- *             is ValidationError.TooShort -> println("Username is too short")
- *             is ValidationError.TooLong -> println("Username is too long")
- *             is ValidationError.InvalidFormat -> println("Username contains invalid characters")
- *             else -> println("Unknown error")
- *         }
- *     }
+ * val errorMessage = result.getMessage("Username")
+ * if (errorMessage != null) {
+ *     println(errorMessage) // Output: "Username is too short (min 3 characters)"
  * }
  * ```
  * 

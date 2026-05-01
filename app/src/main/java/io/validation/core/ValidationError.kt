@@ -42,11 +42,28 @@ sealed class ValidationError {
     data object InvalidFormat : ValidationError()
     
     /**
-     * Error indicating that a required character type is missing.
+     * Error indicating that a character type is missing.
      * 
      * @param characterType The type of character that is missing
      */
     data class MissingCharacter(
         val characterType: CharacterType
     ) : ValidationError()
+
+    /**
+     * Error indicating that a number is too small.
+     */
+    data class TooSmall(val min: Long) : ValidationError()
+
+    /**
+     * Error indicating that a number is too large.
+     */
+    data class TooLarge(val max: Long) : ValidationError()
+
+    /**
+     * A generic error for custom validation logic.
+     * 
+     * @param message The custom error message
+     */
+    data class Custom(val message: String) : ValidationError()
 }
