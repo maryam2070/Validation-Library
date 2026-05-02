@@ -1,17 +1,40 @@
+# Gradle files
+.gradle/
+build/
+validation/build/
+
+# IDE files
+.idea/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/app/build
-/captures
-.externalNativeBuild
-.cxx
+*.ipr
+*.iws
+.project
+.settings/
+.classpath
+.factorypath
+
+# Android specific
+captures/
+.externalNativeBuild/
+.cxx/
 local.properties
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Logs
 *.log
+
+# Mobile Specific
+*.apk
+*.aar
+*.jar
+
+# Security (just in case)
+secret.properties
+signing.properties
+*.jks
+*.p12
+*.key
+*.pem
